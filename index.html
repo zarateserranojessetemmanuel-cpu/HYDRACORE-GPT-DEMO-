@@ -1,23 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<title>HYDRACORE GPT</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYDRACORE GPT - La IA del Futuro</title>
 <style>
-body{background:#020617;color:white;text-align:center;font-family:sans-serif;padding:20px}
-img{width:180px;border-radius:30px}
-.box{background:#0f172a;padding:20px;border-radius:20px;margin-top:20px}
-button{background:#06b6d4;color:white;border:none;padding:12px 25px;border-radius:20px;font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0f1a;color:white;padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#00e5ff}
+.badge{background:#1e293b;padding:6px 12px;border-radius:20px;font-size:12px}
+.hero{text-align:center;padding:25px 15px}
+.hero h1{font-size:32px;line-height:1.1}
+.hero h1 span{color:#00e5ff}
+.hero p{color:#94a3b8;margin-top:8px;font-size:14px}
+.search{margin:15px;background:#1e293b;border-radius:30px;padding:14px 18px;display:flex;gap:10px;align-items:center;color:#94a3b8}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 15px}
+.chips span{background:#1e293b;padding:8px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#151c2e;border:1px solid #26314d;border-radius:18px;padding:16px;min-height:110px}
+.card .icon{font-size:26px;margin-bottom:8px}
+.card h3{font-size:16px}
+.card p{font-size:12px;color:#94a3b8;margin-top:4px}
+.card.wide{grid-column:span 2;background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+.card.wide p{color:#e0e7ff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0f172a;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #1e293b}
+.bottom div{text-align:center;font-size:11px;color:#94a3b8}
+.bottom div.active{color:#00e5ff}
+.chatbox{margin:15px;background:#151c2e;border-radius:15px;padding:12px;display:none}
+input{width:100%;padding:12px;border-radius:10px;border:none;background:#0b0f1a;color:white;margin-top:10px}
+button{background:#00e5ff;color:black;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;margin-top:10px;width:100%}
 </style>
 </head>
 <body>
-<img src="icon.png">
-<h1>HYDRACORE GPT</h1>
-<p>La IA del Futuro | JEZS08ZSEJ | Hecho en México 🇲🇽</p>
-<div class="box">
-<h2>Hola, soy HYDRACORE 👋</h2>
-<p>Pregúntame algo...</p>
-<input type="text" placeholder="Escribe aquí..." style="padding:10px;width:80%;border-radius:15px;border:none">
+
+<header>
+<div class="logo">HYDRACORE <span>GPT</span></div>
+<div class="badge">✦ JEZS08ZSEJ</div>
+</header>
+
+<div class="hero">
+<h1>¡Hola, soy<br><span>HYDRACORE!</span></h1>
+<p>¿En qué te ayudo hoy? | Hecho en México 🇲🇽</p>
+</div>
+
+<div class="search" onclick="openChat()">🔍 Pregúntale algo a HYDRACORE... 🎤</div>
+
+<div class="chips">
+<span>✨ Crear imagen</span><span>📝 Escribir</span><span>📚 Estudiar</span><span>🌍 Traducir</span>
+</div>
+
+<div class="grid">
+<div class="card" onclick="openChat()"><div class="icon">💬</div><h3>Chat</h3><p>Habla con HYDRACORE</p></div>
+<div class="card" onclick="alert('CIBERNET: Tu comunidad activada')"><div class="icon">🌐</div><h3>CIBERNET</h3><p>Comunidad global</p></div>
+<div class="card"><div class="icon">📚</div><h3>Estudio</h3><p>Aprende más rápido</p></div>
+<div class="card"><div class="icon">✍️</div><h3>Escribir</h3><p>Textos y tareas</p></div>
+<div class="card"><div class="icon">📋</div><h3>Tarea</h3><p>Ayuda con tu tarea</p></div>
+<div class="card"><div class="icon">🌍</div><h3>Traducir</h3><p>Idiomas al instante</p></div>
+<div class="card"><div class="icon">🎨</div><h3>Crear imágenes</h3><p>Imagina y crea</p></div>
+<div class="card"><div class="icon">🎬</div><h3>Crear video</h3><p>Videos con IA</p></div>
+<div class="card wide"><div class="icon">📞</div><h3>Llamar a Hydracore</h3><p>Voz Neuronal • Habla en tiempo real</p></div>
+<div class="card"><div class="icon">👥</div><h3>Comunidad</h3><p>Conecta con todos</p></div>
+<div class="card"><div class="icon">🌌</div><h3>Metaverso Personal</h3><p>Tu mundo digital</p></div>
+</div>
+
+<div id="chat" class="chatbox">
+<p><b>HYDRACORE:</b> ¡Hola! Soy HYDRACORE GPT, creado por Jesset Emmanuel Zarate Serrano. ¿Qué quieres crear hoy? 🚀</p>
+<input id="msg" placeholder="Escribe tu mensaje...">
+<button onclick="send()">Enviar</button>
+<p id="resp" style="margin-top:10px;color:#00e5ff"></p>
+</div>
+
+<div class="bottom">
+<div class="active">🏠<br>Inicio</div>
+<div>💬<br>Chat</div>
+<div>🌐<br>CIBERNET</div>
+<div>👤<br>Perfil</div>
+</div>
+
+<script>
+function openChat(){document.getElementById('chat').style.display='block';window.scrollTo(0,400)}
+function send(){
+let m=document.getElementById('msg').value;
+document.getElementById('resp').innerText="HYDRACORE: ¡Excelente idea! '"+m+"' - Ya estoy trabajando en eso para ti. 🔥";
+}
+alert("DEMO: Soy HYDRACORE GPT, creado por Jesset Emmanuel Zarate Serrano");
+</script>
+</body>
+</html>
 <br><br>
 <button onclick="alert('DEMO: Soy HYDRACORE GPT, creado por Jesset Emmanuel Zarate Serrano')">Enviar</button>
 </div>
